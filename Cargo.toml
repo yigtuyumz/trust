@@ -1,8 +1,12 @@
 # cargo run --bin <name>
 bin = [
   # { name = "binary_name", path = "binary_sources_relative.rs" },
-  { name = "hello", path = "src/helloworld/main.rs" }
+  { name = "01", path = "src/bin/01_helloworld.rs" }
 ]
+
+[lib]
+name = "trust"
+path = "src/lib/trust.rs"
 
 # Defines a package.
 [package]
@@ -78,13 +82,11 @@ overflow-checks = false
 
 # cargo test
 [profile.test]
-panic = "unwind"
 debug-assertions = false
 overflow-checks = true
 
 # cargo bench
 [profile.bench]
-panic = "unwind"
 debug-assertions = false
 overflow-checks = false
 
