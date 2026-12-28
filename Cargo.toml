@@ -1,0 +1,91 @@
+# cargo run --bin <name>
+bin = [
+  # { name = "binary_name", path = "binary_sources_relative.rs" },
+  { name = "hello", path = "src/helloworld/main.rs" }
+]
+
+# Defines a package.
+[package]
+# The name of the package.
+name = "trust"
+# The version of the package.
+version = "0.1.0"
+# The authors of the package.
+authors = [ "yigtuyumz" ]
+# The Rust edition.
+edition = "2024"                          # rustc --help | grep -- "--edition"
+# The minimal supported Rust version.
+rust-version = "1.100.1"                  # rustc --version
+# A description of the package.
+description = "Rust experiments and tests for learning purposes only."
+# URL of the package documentation.
+documentation = "https://yigtuyumz.github.io"
+# Path to the package's README file.
+readme = "README"
+# URL of the package homepage.
+homepage = "https://yigtuyumz.github.io/trust"
+# URL of the package source repository.
+repository = "https://github.com/yigtuyumz/trust"
+
+# The package license.
+# license = "MIT"
+
+# Path to the text of the license.
+license-file = "LICENSE"
+# Keywords for the package.
+keywords = [ "personal", "development", "learning", "testing" ]
+# Categories of the package.
+categories = [ "science", "simulation" ]  # list of available categories: https://crates.io/categories
+# Path to the workspace for the package.
+# workspace = ""
+
+# Path to the package build script.
+# build = ""
+
+# Name of the native library the package links with.
+# links = ""
+
+# Files to exclude when publishing.
+# exclude = ["", "", ...]
+
+# Files to include when publishing.
+# include = ["", "", ...]
+
+# Can be used to prevent publishing the package.
+publish = false                           # cargo publish
+
+
+#
+# Default Profiles
+# 
+
+# cargo build --dev & default for cargo build
+[profile.dev]
+panic = "unwind"
+debug-assertions = false
+overflow-checks = true
+
+[profile.debug]
+panic = "unwind"
+debug-assertions = false
+overflow-checks = true
+
+# cargo build --release & default for cargo install
+[profile.release]
+panic = "abort"
+debug-assertions = false
+overflow-checks = false
+
+# cargo test
+[profile.test]
+panic = "unwind"
+debug-assertions = false
+overflow-checks = true
+
+# cargo bench
+[profile.bench]
+panic = "unwind"
+debug-assertions = false
+overflow-checks = false
+
+[dependencies]
